@@ -1,0 +1,7 @@
+package sit.int204.authlab.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import sit.int204.authlab.entity.Product;
+
+public interface ProductRepository extends JpaRepository<Product, String> {
+}

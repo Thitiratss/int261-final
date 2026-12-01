@@ -1,0 +1,38 @@
+### A4 Login (copy accessToken from the response)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{"username": "sales-a", "password": "password"}
+
+> {% client.global.set("token", response.body.accessToken); client.global.set("refresh", response.body.refreshToken); %}
+
+### Products (product:read)
+GET http://localhost:8080/api/products
+Authorization: Bearer {{token}}
+
+### Own order (200) — B4
+GET http://localhost:8080/api/orders/5001
+Authorization: Bearer {{token}}
+
+### sales-b's order (403) — B4
+GET http://localhost:8080/api/orders/5002
+Authorization: Bearer {{token}}
+
+### Cancel Shipped order (409) — B5
+POST http://localhost:8080/api/orders/5003/cancel
+Authorization: Bearer {{token}}
+
+### A5 Refresh
+POST http://localhost:8080/api/auth/refresh
+Content-Type: application/json
+
+{"refreshToken": "{{refresh}}"}
+
+### A1 Register (roles must be ignored -> GUEST)
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"username": "hacker", "password": "p@ss", "email": "h@x.example", "roles": "ADMIN"}
+
+### JWKS (public key)
+GET http://localhost:8080/api/auth/jwks
